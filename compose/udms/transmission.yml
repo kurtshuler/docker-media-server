@@ -40,7 +40,8 @@ services:
 
     # Optional: restart container if it can't reach the internet via VPN
     healthcheck:
-      test: ["CMD-SHELL", "wget -qO- https://example.com >/dev/null 2>&1 || exit 1"]
+      test: ["CMD-SHELL", "curl -s http://localhost:9091/transmission/web/ -o /dev/null || exit 1"]
       interval: 1m
       timeout: 10s
-      retries: 1
+      retries: 3
+      start_period: 30s
