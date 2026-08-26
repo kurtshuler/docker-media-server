@@ -77,7 +77,8 @@ include:
   - compose/$HOSTNAME/calibre-web-automated.yml
   - compose/$HOSTNAME/shelfmark.yml
   # - compose/$HOSTNAME/calibre-web-automated-book-downloader.yml
-  - compose/$HOSTNAME/plex.yml
+  # moved plex to pve30 LXC at http://192.168.0.141:32400
+  # - compose/$HOSTNAME/plex.yml
   - compose/$HOSTNAME/notifiarr.yml
   - compose/$HOSTNAME/adminer.yml
   - compose/$HOSTNAME/traefik-access-log.yml
