@@ -83,7 +83,7 @@ services:
     environment:
       - TZ=$TZ
       - CF_DNS_API_TOKEN_FILE=/run/secrets/cf_dns_api_token    
-      - CLOUDFLARE_PROPAGATION_TIMEOUT=600
+      - CLOUDFLARE_PROPAGATION_TIMEOUT=1800
       - HTPASSWD_FILE=/run/secrets/basic_auth_credentials # HTTP Basic Auth Credentials
       - DOMAINNAME_1 # Passing the domain name to traefik container to be able to use the variable in rules. 
       # - TRAEFIK_AUTH_BYPASS_KEY
