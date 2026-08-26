@@ -14,12 +14,10 @@
     # DEPLOYRR-DASHBOARD-END-PLACEHOLDER
     # PLEX-START-PLACEHOLDER
     - Plex:
-        href: http://192.168.0.111:32400
-        description: http://192.168.0.111:32400
+        href: http://192.168.0.141:32400
+        description: Plex on pve30 (LXC 100) http://192.168.0.141:32400
         icon: plex
-        server: udms-Docker
-        container: plex
-        showStats: false
+        siteMonitor: http://192.168.0.141:32400/web
     # PLEX-END-PLACEHOLDER
     # SONARR-START-PLACEHOLDER
     - Sonarr:
@@ -188,13 +186,11 @@
 
 - Media Apps (Remote):
     # PLEX-START-PLACEHOLDER
-    - plex:
+    - Plex:
         href: https://plex.{{HOMEPAGE_VAR_DOMAINNAME_1}}
-        description: https://plex.{{HOMEPAGE_VAR_DOMAINNAME_1}}
+        description: Plex on pve30 (LXC 100) https://plex.{{HOMEPAGE_VAR_DOMAINNAME_1}}
         icon: plex
-        server: udms-Docker
-        container: plex
-        showStats: false
+        siteMonitor: http://192.168.0.141:32400/web
     # PLEX-END-PLACEHOLDER
     # SONARR-START-PLACEHOLDER
     - sonarr:
@@ -492,10 +488,10 @@
     # PVE10-START-PLACEHOLDER
     - pve10 Proxmox server 🥶:
         icon: proxmox-light.png
-        href: https://pve10.{{HOMEPAGE_VAR_DOMAINNAME_1}}:8006
+        href: https://pve10.{{HOMEPAGE_VAR_DOMAINNAME_1}}
         # href: https://pve10."{{"DOMAINNAME_1"}}""
         description: 192.168.0.110:8006 → On iKoolCore R2 server. Runs UDMS media server docker apps.
-        siteMonitor: https://pve10.{{HOMEPAGE_VAR_DOMAINNAME_1}}:8006
+        siteMonitor: https://pve10.{{HOMEPAGE_VAR_DOMAINNAME_1}}
         statusStyle: "dot"
         widget:
           type: proxmox
@@ -507,9 +503,9 @@
     # PVE20-START-PLACEHOLDER
     - pve20 Proxmox server 🐝:
         icon: proxmox-light.png
-        href: https://pve20.{{HOMEPAGE_VAR_DOMAINNAME_1}}:8006
+        href: https://pve20.{{HOMEPAGE_VAR_DOMAINNAME_1}}
         description: 192.168.0.120:8006 → Beelink Mini S12 Pro server. Runs Home Assistant OS (HAOS) within Proxmox VM.
-        siteMonitor: https://pve20.{{HOMEPAGE_VAR_DOMAINNAME_1}}:8006
+        siteMonitor: https://pve20.{{HOMEPAGE_VAR_DOMAINNAME_1}}
         statusStyle: "dot"
         widget:
           type: proxmox
@@ -518,6 +514,20 @@
           password: "{{HOMEPAGE_VAR_PROXMOX_PVE20_API_TOKEN}}" # variable defined in deployrr-dashboard.yml docker compose file
           # node: pve20 # optional
     # PVE20-END-PLACEHOLDER
+    # PVE30-START-PLACEHOLDER
+    - pve30 Proxmox server ⬛️:
+        icon: proxmox-light.png
+        href: https://pve30.{{HOMEPAGE_VAR_DOMAINNAME_1}}
+        description: 192.168.0.140:8006 → Dell Optiplex
+        siteMonitor: https://pve30.{{HOMEPAGE_VAR_DOMAINNAME_1}}
+        statusStyle: "dot"
+        widget:
+          type: proxmox
+          url: https://192.168.0.140:8006
+          username: api@pam!homepage # api_token_id
+          password: "{{HOMEPAGE_VAR_PROXMOX_PVE30_API_TOKEN}}" # variable defined in deployrr-dashboard.yml docker compose file
+          # node: pve30 # optional
+    # PVE30-END-PLACEHOLDER
     # PBS-START-PLACEHOLDER
     - pbs Proxmox Backup Server 💾:
         icon: proxmox.png

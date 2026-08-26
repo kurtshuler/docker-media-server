@@ -5,6 +5,8 @@ services:
     container_name: uptime-kuma
     security_opt:
       - no-new-privileges:true
+    extra_hosts:
+      - "traefik.kurtshuler.net:192.168.0.111"
     restart: unless-stopped
     profiles: ["core", "all"]
     networks:

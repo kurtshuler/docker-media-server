@@ -2,7 +2,7 @@
 services:
   # Paperless-NGX - Document Management System
   paperless-ngx:
-    image: ghcr.io/paperless-ngx/paperless-ngx:latest
+    image: ghcr.io/paperless-ngx/paperless-ngx:2.20.6
     container_name: paperless-ngx
     security_opt:
       - no-new-privileges:true
@@ -49,6 +49,8 @@ services:
       PAPERLESS_TRUSTED_PROXIES: $SERVER_LAN_IP
       PAPERLESS_ADMIN_USER_FILE: /run/secrets/paperlessngx_admin_username
       PAPERLESS_ADMIN_PASSWORD_FILE: /run/secrets/paperlessngx_admin_password
+      PAPERLESS_OCR_LANGUAGE: eng+spa
+      PAPERLESS_OCR_LANGUAGES: eng spa
       PAPERLESS_CONSUMER_POLLING: 60
       PAPERLESS_CONSUMER_ENABLE_BARCODES: true # enable search for barcodes
       PAPERLESS_CONSUMER_ENABLE_ASN_BARCODE: true # enable setting ASN by ASN barcodes
