@@ -26,8 +26,8 @@ services:
       - FILE__USER=/run/secrets/transmission_user
       - FILE__PASS=/run/secrets/transmission_pass
 
-      # Keep peer port consistent with what Gluetun publishes
-      - PEERPORT=51413
+      # PEERPORT is set at runtime by scripts/gluetun-port-sync.sh (PIA assigns it)
+      # - PEERPORT=51413
 
     secrets:
       - transmission_user

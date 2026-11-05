@@ -21,8 +21,8 @@ services:
       # Transmission Web UI
       - "$TRANSMISSION_PORT:9091"
       # Transmission peer port
-      - "51413:51413/tcp"
-      - "51413:51413/udp"
+      # - "51413:51413/tcp"
+      # - "51413:51413/udp"
 
     volumes:
       - $DOCKERDIR/appdata/gluetun:/gluetun
@@ -31,8 +31,15 @@ services:
       TZ: $TZ
       VPN_SERVICE_PROVIDER: $GLUETUN_VPN_SERVICE_PROVIDER
       VPN_TYPE: $GLUETUN_VPN_TYPE
-      WIREGUARD_PRIVATE_KEY: $GLUETUN_WIREGUARD_PRIVATE_KEY
-      WIREGUARD_ADDRESSES: $GLUETUN_WIREGUARD_ADDRESSES
+      # WIREGUARD_PRIVATE_KEY: $GLUETUN_WIREGUARD_PRIVATE_KEY
+      # WIREGUARD_ADDRESSES: $GLUETUN_WIREGUARD_ADDRESSES
+      OPENVPN_USER: $GLUETUN_OPENVPN_USER
+      OPENVPN_PASSWORD: $GLUETUN_OPENVPN_PASSWORD
+      SERVER_REGIONS: $GLUETUN_SERVER_REGIONS
+      PORT_FORWARD_ONLY: "true"
+      VPN_PORT_FORWARDING: "on"
+      # keep the servers list fresh, no less than 360h per the wiki
+      UPDATER_PERIOD: 480h
 
     # Healthcheck used by Transmission depends_on: service_healthy
     healthcheck:
