@@ -6,6 +6,16 @@ services:
       - no-new-privileges:true
     restart: unless-stopped
     profiles: ["media", "apps", "all"]
+
+    # Route all Shelfmark traffic through Gluetun
+    network_mode: "service:gluetun"
+    # IMPORTANT: no ports here when using service:gluetun. The web UI port is published in gluetun.yml
+
+    # Start after Gluetun is healthy (requires gluetun healthcheck in gluetun.yml)
+    depends_on:
+      gluetun:
+        condition: service_healthy
+
     environment:
       TZ: $TZ
       PUID: $PUID
@@ -20,9 +30,6 @@ services:
     # the same as whatever you gave in "calibre-web-automated"
       - $BOOKSDIR/ingest:/books
       - $DOCKERDIR/appdata/shelfmark:/config
-    ports:
-      # Change the first number to change the port you want to access the Web UI, not the second
-      - 8097:8084
     healthcheck:
       test: ["CMD", "curl", "-sf", "http://localhost:8084/api/health"]
       interval: 30s

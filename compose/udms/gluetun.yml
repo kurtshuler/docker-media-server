@@ -1,6 +1,6 @@
 services:
   # Gluetun - VPN Client for Docker Containers and More
-  # Gluetun only for use by torrent clients + on demand lan devices.
+  # Gluetun only for use by torrent clients, Shelfmark + on demand lan devices.
   # Arr apps do not need VPN (not recommended), unless you have ISP/country restrictions.
   gluetun:
     image: qmcgaw/gluetun
@@ -23,6 +23,8 @@ services:
       # Transmission peer port
       # - "51413:51413/tcp"
       # - "51413:51413/udp"
+      # Shelfmark Web UI
+      - "8097:8084"
 
     volumes:
       - $DOCKERDIR/appdata/gluetun:/gluetun
@@ -41,9 +43,10 @@ services:
       # keep the servers list fresh, no less than 360h per the wiki
       UPDATER_PERIOD: 480h
 
-    # Healthcheck used by Transmission depends_on: service_healthy
+    # Healthcheck used by Transmission and Shelfmark depends_on: service_healthy
+    # Built-in check: reports gluetun's own tunnel checks (HEALTH_TARGET_ADDRESSES, HEALTH_ICMP_TARGET_IPS)
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "https://ipinfo.io/ip"]
+      test: ["CMD", "/gluetun-entrypoint", "healthcheck"]
       interval: 30s
       timeout: 10s
       retries: 5
