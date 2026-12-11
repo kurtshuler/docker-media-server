@@ -546,9 +546,9 @@
     - NUT UPS ⚡️:
         icon: raspberry-pi-light # mdi-power-plug-battery 192.168.2.191
         href: http://ups.{{HOMEPAGE_VAR_DOMAINNAME_1}}/cgi-bin/nut/upsstats.cgi
-        description: 192.168.2.191/cgi-bin/nut/upsstats.cgi → Status of NUT UPS server running on Raspberry Pi 3B
+        description: 192.168.0.10/cgi-bin/nut/upsstats.cgi → Status of NUT UPS server running on Raspberry Pi 3B
         # siteMonitor: http://ups.{{HOMEPAGE_VAR_DOMAINNAME_1}}/cgi-bin/nut/upsstats.cgi
-        siteMonitor: http://192.168.2.191/cgi-bin/nut/upsstats.cgi
+        siteMonitor: http://192.168.0.10/cgi-bin/nut/upsstats.cgi
         statusStyle: "dot"
     # NUT-SERVER-END-PLACEHOLDER
     # HAOS-START-PLACEHOLDER
