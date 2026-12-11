@@ -558,6 +558,18 @@
         description: Home automation
         siteMonitor: http://192.168.0.210:8123/
         statusStyle: "dot"
+    - Zigbee Coordinator:
+        icon: smlight.png
+        href: http://192.168.2.51/
+        description: SLZB-06 coordinator (Computer Closet), Zigbee2MQTT on tcp 6638
+        siteMonitor: http://192.168.2.51/
+        statusStyle: "dot"
+    - Zigbee Router:
+        icon: smlight.png
+        href: http://192.168.2.55/
+        description: SLZB-06 router, mesh repeater
+        siteMonitor: http://192.168.2.55/
+        statusStyle: "dot"
     - Synology NAS:
         icon: synology-dsm.png
         href: http://192.168.0.5:5000/
